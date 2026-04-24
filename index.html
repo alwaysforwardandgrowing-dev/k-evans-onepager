@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K. Evans & Associates — Automation Ideas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #fafaf8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .accent-color {
+            color: #e74c3c;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Section Padding */
+        .section {
+            padding: 60px 0;
+        }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .intro p {
+            font-size: 16px;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Ideas Grid */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 60px 0;
+        }
+
+        .idea-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            border-left: 5px solid #e74c3c;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .idea-number {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 12px;
+        }
+
+        .idea-card h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .idea-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .time-saved {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #2c3e50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-icon {
+            font-size: 16px;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: white;
+            border-radius: 12px;
+            padding: 50px;
+            margin: 60px 0;
+            border: 2px solid #f0f0f0;
+        }
+
+        .impact h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .impact-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 16px 48px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f5;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .intro h2 {
+                font-size: 28px;
+            }
+
+            .ideas-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .idea-card {
+                padding: 32px;
+            }
+
+            .impact {
+                padding: 32px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .idea-card {
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .idea-card:nth-child(1) { animation-delay: 0.1s; }
+        .idea-card:nth-child(2) { animation-delay: 0.2s; }
+        .idea-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>K. Evans & Associates</h1>
+            <p>Three ways to cut busy season friction and make room for growth—without disrupting how you work.</p>
+        </div>
+    </section>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Intro -->
+        <section class="intro section">
+            <h2>Where the Time Actually Goes</h2>
+            <p>Every February, your team gets swallowed by organizer chasing, manual data entry, and status tracking. You're probably leaving 3–4 clients on the table because you can't staff the work. This isn't a systems problem—it's a process problem. And it's completely fixable.</p>
+        </section>
+
+        <!-- Ideas -->
+        <section class="ideas-grid">
+            <div class="idea-card">
+                <div class="idea-number">01</div>
+                <h3>Automate Organizer Chase</h3>
+                <p>Clients submit pieces of organizers over weeks. You chase them manually. Instead: online intake form, auto-reminders on your schedule, auto-filing to the right folder. Kyle stops chasing. Preparers get notified automatically.</p>
+                <div class="time-saved">
+                    <span class="time-icon">⏱</span>
+                    <span>8–12 hours per busy season</span>
+                </div>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-number">02</div>
+                <h3>Auto-Route Documents</h3>
+                <p>W–2s, K–1s, 1099s arrive scattered. Someone manually moves, renames, notifies. Instead: rules auto-file incoming docs to workpaper folders. Preparer gets one notification. Bonus: OCR cuts manual keying by ~40%.</p>
+                <div class="time-saved">
+                    <span class="time-icon">⏱</span>
+                    <span>15–20 hours per busy season</span>
+                </div>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-number">03</div>
+                <h3>Status Board Visibility</h3>
+                <p>Partners ask Kyle where returns stand. He checks spreadsheets and people's heads. Instead: simple Kanban board showing each return's status. Partners see risk at a glance. Client notifications fire automatically.</p>
+                <div class="time-saved">
+                    <span class="time-icon">⏱</span>
+                    <span>5–7 hours per busy season</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact -->
+        <section class="impact">
+            <h3>The Math</h3>
+            <div class="impact-metrics">
+                <div class="metric">
+                    <div class="metric-value">28–39 hrs</div>
+                    <div class="metric-label">Recovered per season</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">3–4</div>
+                    <div class="metric-label">New clients you could take</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">1 week</div>
+                    <div class="metric-label">Shorter close time</div>
+                </div>
+            </div>
+            <div class="impact-text">
+                Start with the one that hurts most. These aren't big-bang transformations—they're small, focused moves that compound. Two-week implementation window. No disruption to how you work now.
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>Let's Talk</h2>
+            <p>Five minutes on a call to map your current process and identify which automation would move the needle fastest for your firm.</p>
+            <a href="mailto:alwaysforwardandgrowing@gmail.com?subject=Let's talk about automation for K. Evans" class="cta-button">Schedule a Conversation</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>K. Evans & Associates — Frisco, TX</p>
+    </footer>
+</body>
+</html>
